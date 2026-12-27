@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
+<meta name="description" content="A personal hub for all my websites and projects, orbiting somewhere near a black hole." />
+<title>SINGULARITY — My Corner of the Cosmos</title>
+<!--
+  ==========================================================
+  SINGULARITY — personal space hub (single-file landing page)
+
+  HOW TO HOST ON GITHUB PAGES:
+  1. Create a repo named  <your-username>.github.io
+     (or any repo name works too)
+  2. Upload this file as  index.html  in the repo root
+  3. Repo Settings > Pages > Source: "Deploy from a branch"
+     > Branch: main > Folder: / (root) > Save
+  4. Wait ~1 minute, then visit:
+     https://<your-username>.github.io
+
+  TO EDIT YOUR PROJECTS:
+  Scroll down and search for:  EDIT PROJECTS HERE
+  ==========================================================
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='8' fill='none' stroke='%23ff9d5c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23000'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+  /* ============ RESET & TOKENS ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #000000;
+    --ink: #eceaf6;
+    --dim: #9a96b8;
+    --accent: #8b7bff;
+    --accent2: #ff9d5c;
+    --line: rgba(255,255,255,0.08);
+    --panel: rgba(8,9,18,0.55);
+    --font-display: 'Orbitron', system-ui, sans-serif;
+    --font-body: 'Space Grotesk', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  ::selection { background: rgba(139,123,255,0.45); color: #fff; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #030308; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#8b7bff,#ff5e7e); border-radius: 8px; }
+
+  /* ============ COSMIC BACKGROUND LAYERS ============ */
+  #cosmos { position: fixed; inset: 0; z-index: 0; display: block; }
+  .nebula {
+    position: fixed; border-radius: 50%;
+    filter: blur(90px); opacity: .38; z-index: 1;
+    pointer-events: none; mix-blend-mode: screen;
+  }
+  .n1 { width: 55vw; height: 55vw; left: -18vw; top: -22vh;
+        background: radial-gradient(circle at 40% 40%, rgba(124,92,255,.55), transparent 62%);
+        animation: drift1 46s ease-in-out infinite alternate; }
+  .n2 { width: 50vw; height: 50vw; right: -20vw; bottom: -18vh;
+        background: radial-gradient(circle at 55% 45%, rgba(255,94,126,.4), rgba(255,157,92,.18) 55%, transparent 70%);
+        animation: drift2 58s ease-in-out infinite alternate; }
+  .n3 { width: 42vw; height: 42vw; left: 32vw; top: 38vh;
+        background: radial-gradient(circle at 50% 50%, rgba(60,90,255,.28), transparent 65%);
+        animation: drift1 70s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(6vw,4vh) scale(1.15); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-7vw,-5vh) scale(0.95); } }
+  .grain {
+    position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px clamp(20px, 5vw, 56px);
+    transition: background .4s, border-color .4s, backdrop-filter .4s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(2,3,8,0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--line);
+  }
+  .logo {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .28em;
+    font-size: .85rem; color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #1a1a22 60%);
+    box-shadow: 0 0 10px rgba(255,157,92,.8), 0 0 22px rgba(139,123,255,.5);
+    position: relative;
+  }
+  .logo-dot::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 1px solid rgba(255,157,92,.55);
+    transform: rotateX(65deg);
+  }
+  .nav-links { display: flex; gap: clamp(14px, 3vw, 34px); }
+  .nav-links a {
+    color: var(--dim); text-decoration: none; font-size: .8rem;
+    letter-spacing: .18em; text-transform: uppercase; transition: color .3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -5px; height: 1px; width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ============ LAYOUT ============ */
+  main { position: relative; z-index: 2; }
+  section { max-width: 1150px; margin: 0 auto; padding: clamp(70px, 10vh, 120px) clamp(20px, 5vw, 40px); }
+  .eyebrow {
+    font-size: .72rem; letter-spacing: .4em; text-transform: uppercase;
+    color: var(--accent2); display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, var(--accent2), transparent); }
+  h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: .06em;
+    margin: 14px 0 10px;
+  }
+  .sub { color: var(--dim); max-width: 560px; }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100svh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    position: relative; padding-top: 90px;
+  }
+  .hero-badge {
+    font-size: .68rem; letter-spacing: .34em; text-transform: uppercase;
+    color: var(--dim); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 18px; margin-bottom: 26px;
+    background: rgba(8,9,18,.5); backdrop-filter: blur(6px);
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(2.1rem, 6.4vw, 4.6rem); line-height: 1.15;
+    letter-spacing: .02em; max-width: 900px;
+    text-shadow: 0 0 30px rgba(0,0,0,.9), 0 2px 18px rgba(0,0,0,.8);
+  }
+  .grad {
+    background: linear-gradient(90deg, #8b7bff, #ff5e7e, #ff9d5c, #8b7bff);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: gradShift 8s linear infinite;
+  }
+  @keyframes gradShift { to { background-position: 300% 0; } }
+  .typed-wrap {
+    margin-top: 22px; font-size: clamp(1rem, 2.2vw, 1.3rem);
+    color: #cfcbe8; min-height: 2em; font-weight: 300;
+  }
+  .typed-wrap::before { content: "> "; color: var(--accent2); font-family: monospace; }
+  .caret { display: inline-block; width: 9px; height: 1.15em; background: var(--accent2);
+           margin-left: 3px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .stats { display: flex; gap: clamp(24px, 6vw, 70px); margin-top: 44px; flex-wrap: wrap; justify-content: center; }
+  .stat { text-align: center; }
+  .stat b { font-family: var(--font-display); font-size: 1.6rem; display: block;
+            background: linear-gradient(180deg, #fff, #8b7bff);
+            -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+  .hero-actions { display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    font-family: var(--font-display); font-size: .78rem; letter-spacing: .22em;
+    text-transform: uppercase; text-decoration: none; padding: 15px 30px;
+    border-radius: 999px; color: #fff;
+    background: linear-gradient(120deg, #6f5cff, #b44cff 55%, #ff5e7e);
+    box-shadow: 0 0 24px rgba(139,123,255,.4);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 34px rgba(180,76,255,.55); }
+  .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.25);
+               box-shadow: none; color: var(--ink); }
+  .btn.ghost:hover { border-color: var(--accent2); color: var(--accent2);
+                     box-shadow: 0 0 22px rgba(255,157,92,.25); }
+  .scroll-cue {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    font-size: .62rem; letter-spacing: .4em; text-transform: uppercase; color: var(--dim);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .scroll-cue::after {
+    content: ""; width: 1px; height: 44px;
+    background: linear-gradient(#8b7bff, transparent);
+    animation: cueDrop 1.8s ease-in-out infinite;
+  }
+  @keyframes cueDrop { 0% { transform: scaleY(0); transform-origin: top; }
+                       55% { transform: scaleY(1); transform-origin: top; }
+                       56% { transform-origin: bottom; }
+                       100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ============ PROJECT CARDS ============ */
+  .divider { border: none; height: 1px; max-width: 1150px; margin: 0 auto;
+             background: linear-gradient(90deg, transparent, rgba(139,123,255,.5), transparent);
+             position: relative; }
+  .divider::after { content: "✦"; position: absolute; left: 50%; top: -11px; transform: translateX(-50%);
+             color: var(--accent2); font-size: .8rem; background: #000; padding: 0 12px; }
+  #projectGrid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px; margin-top: 44px;
+  }
+  .card {
+    --accent: #8b7bff; --mx: 50%; --my: 50%;
+    position: relative; border-radius: 18px; padding: 24px;
+    background: var(--panel); border: 1px solid var(--line);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    overflow: hidden; cursor: pointer;
+    transition: transform .35s cubic-bezier(.2,.8,.3,1), border-color .35s, box-shadow .35s;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255,255,255,.07), transparent 65%);
+    opacity: 0; transition: opacity .35s;
+  }
+  .card:hover { transform: translateY(-7px); border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+                box-shadow: 0 14px 44px color-mix(in srgb, var(--accent) 22%, transparent), 0 4px 18px rgba(0,0,0,.5); }
+  .card:hover::before { opacity: 1; }
+  .card::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: .6;
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .card-icon {
+    font-size: 1.5rem; width: 52px; height: 52px; display: grid; place-items: center;
+    border-radius: 14px; background: rgba(255,255,255,.04);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: inset 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+         padding: 4px 10px; border-radius: 999px; color: var(--dim);
+         border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .card h3 { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: .05em; margin-bottom: 8px; }
+  .card p { color: var(--dim); font-size: .9rem; min-height: 3.4em; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+  .status { font-size: .64rem; letter-spacing: .2em; display: flex; align-items: center; gap: 7px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+                    box-shadow: 0 0 8px currentColor; }
+  .status.ok   { color: #7dffb2; }
+  .status.beta { color: #ffd27d; }
+  .status.soon { color: #8a86a8; }
+  .visit { color: #fff; text-decoration: none; font-size: .8rem; letter-spacing: .12em;
+           display: flex; align-items: center; gap: 6px; transition: color .3s; }
+  .visit span { transition: transform .3s; color: var(--accent); }
+  .card:hover .visit { color: var(--accent); }
+  .card:hover .visit span { transform: translate(3px,-3px); }
+  .card.coming { border-style: dashed; cursor: default; background: rgba(8,9,18,.3); }
+  .card.coming::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent); }
+  .card.coming h3 { color: var(--dim); }
+  .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+               box-shadow: 0 0 0 0 rgba(139,123,255,.6); animation: pulse 2s infinite; display: inline-block; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(139,123,255,0); } 100% { box-shadow: 0 0 0 0 rgba(139,123,255,0); } }
+
+  /* ============ ABOUT ============ */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; margin-top: 40px; align-items: start; }
+  .about-text p { color: #c6c2dd; margin-bottom: 16px; font-weight: 300; }
+  .about-text em { color: var(--accent2); font-style: normal; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill { padding: 9px 16px; border-radius: 999px; font-size: .78rem;
+           border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+           background: rgba(139,123,255,.08); transition: background .3s, transform .3s; }
+  .skill:hover { background: rgba(139,123,255,.22); transform: translateY(-2px); }
+
+  /* ============ FOOTER ============ */
+  footer { position: relative; z-index: 2; text-align: center;
+           padding: 60px 20px 40px; border-top: 1px solid var(--line);
+           background: rgba(2,3,8,.55); backdrop-filter: blur(8px); }
+  .socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+  .social { text-decoration: none; color: var(--dim); font-size: .74rem; letter-spacing: .2em;
+            text-transform: uppercase; padding: 10px 20px; border: 1px solid var(--line);
+            border-radius: 999px; transition: all .3s; }
+  .social:hover { color: #fff; border-color: var(--accent); box-shadow: 0 0 18px rgba(139,123,255,.3); }
+  footer small { color: #6d6988; font-size: .74rem; display: block; }
+  footer .fine { margin-top: 6px; color: #4b4863; }
+
+  /* ============ TOAST & REVEAL ============ */
+  #toast {
+    position: fixed; left: 50%; bottom: 30px; transform: translate(-50%, 20px);
+    background: rgba(10,11,22,.9); border: 1px solid rgba(139,123,255,.4);
+    padding: 13px 24px; border-radius: 999px; font-size: .85rem; z-index: 50;
+    opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6); max-width: 88vw; text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .nebula, .grad, .caret, .scroll-cue::after, .pulse-dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .nebula { filter: blur(60px); opacity: .3; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="nebula n1" aria-hidden="true"></div>
+<div class="nebula n2" aria-hidden="true"></div>
+<div class="nebula n3" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#home"><span class="logo-dot"></span>SINGULARITY</a>
+  <nav class="nav-links">
+    <a href="#projects">Missions</a>
+    <a href="#about">The Astronaut</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero-badge">◉ Deep-field transmission · est. 2025</div>
+    <h1>All my worlds, orbiting one <span class="grad">black hole</span>.</h1>
+    <div class="typed-wrap"><span id="typed"></span><span class="caret"></span></div>
+    <div class="stats">
+      <div class="stat"><b>∞</b><span>Projects planned</span></div>
+      <div class="stat"><b>1</b><span>Supermassive host</span></div>
+      <div class="stat"><b>0</b><span>Gravity limits</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="#projects">Explore the fleet ↓</a>
+      <a class="btn ghost" href="mailto:you@example.com">Send a transmission</a>
+    </div>
+    <div class="scroll-cue">Descend</div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="eyebrow">Mission log</div>
+    <h2>My Websites</h2>
+    <p class="sub">Every launch from this little corner of space. Click a card to visit — or click empty space to trigger a supernova.</p>
+    <div id="projectGrid"></div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="eyebrow">The astronaut</div>
+    <h2>About This Corner of Space</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Hi, I'm a builder of small digital worlds. This page is my <em>launchpad</em> — a single jet-black point in the universe where every website, experiment, and half-finished idea eventually docks.</p>
+        <p>Like the black hole behind this text, this hub keeps pulling in new projects. Unlike the black hole, everything here is <em>meant to escape</em> — shipped, deployed, and visible from anywhere.</p>
+        <p>Edit this paragraph in <em>index.html</em> and make it yours.</p>
+      </div>
+      <div class="skills reveal">
+        <span class="skill">HTML / CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">Node.js</span>
+        <span class="skill">GitHub Pages</span>
+        <span class="skill">Design</span>
+        <span class="skill">Your skill here</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="socials" id="socials"></div>
+  <small>© <span id="year"></span> SINGULARITY — All rights reserved across the observable universe.</small>
+  <small class="fine">Made with stardust, caffeine &amp; questionable commit messages. 🌀</small>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;padding:12px;background:#111;text-align:center;z-index:99">JavaScript is disabled — the universe is running in dark mode only. 🌑</p></noscript>
+
+<script>
+(() => {
+'use strict';
+
+/* ============================================================
+   EDIT PROJECTS HERE  ← add / remove / reorder your websites
+   Each project: icon (emoji), title, url, desc, tags, accent
+   color (hex), status: "ONLINE" | "BETA" | "COMING SOON"
+   ============================================================ */
+const PROJECTS = [
+  {
+    icon: "🛰️", title: "Project Kepler",
+    url: "https://example.com",
+    desc: "An exoplanet data explorer that plots distant worlds in your browser. My first real launch.",
+    tags: ["Web App", "API"], accent: "#8b7bff", status: "ONLINE"
+  },
+  {
+    icon: "🌙", title: "Lunar Dashboard",
+    url: "#",
+    desc: "A dark-mode analytics dashboard with charts, filters and way too many glowing borders.",
+    tags: ["UI", "Charts"], accent: "#5cc8ff", status: "BETA"
+  },
+  {
+    icon: "☄️", title: "Comet Mail",
+    url: "#",
+    desc: "A tiny tool that sends beautifully fast emails. Currently burning through the atmosphere.",
+    tags: ["Tool", "Backend"], accent: "#ff9d5c", status: "COMING SOON"
+  }
+];
+
+/* ===== EDIT YOUR SOCIAL LINKS HERE ===== */
+const SOCIALS = [
+  { label: "GitHub",  url: "https://github.com/your-username" },
+  { label: "X",       url: "https://x.com/your-handle" },
+  { label: "Email",   url: "mailto:you@example.com" }
+];
+
+/* ===== Typing phrases (hero subtitle) ===== */
+const PHRASES = [
+  "Explorer of the digital cosmos",
+  "Builder of small worlds",
+  "Full-stack stargazer",
+  "Shipping code at light speed",
+  "Currently accepting new missions"
+];
+
+/* ============================================================
+   EVERYTHING BELOW IS THE ENGINE — edit only if you're brave
+   ============================================================ */
+const TAU = Math.PI * 2;
+const TILT = 0.32; // accretion disk tilt (perspective squash)
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4200);
+}
+
+/* ---------- Canvas setup ---------- */
+const canvas = document.getElementById('cosmos');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0;
+const hole = { x: 0, y: 0, r: 60, rIn: 0, rOut: 0 };
+let stars = [], disk = [], novas = [], shooters = [];
+const mouse = { tx: 0, ty: 0, px: 0, py: 0 };
+let novaTimer = 4, shooterTimer = 2, time = 0, holeClicks = 0;
+
+function resize() {
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  hole.x = W / 2;
+  hole.y = Math.max(H * 0.34, 210);
+  hole.r = clamp(Math.min(W, H) * 0.085, 42, 105);
+  hole.rIn = hole.r * 1.35;
+  hole.rOut = hole.r * 3.8;
+  if (!mouse.px) { mouse.px = mouse.tx = W / 2; mouse.py = mouse.ty = H / 2; }
+  seedStars();
+  seedDisk();
+  if (REDUCED) drawStatic();
+}
+
+function seedStars() {
+  const n = Math.min(430, Math.round(W * H / 3200));
+  stars = [];
+  for (let i = 0; i < n; i++) {
+    const roll = Math.random();
+    const c = roll < 0.82 ? '255,255,255' : roll < 0.92 ? '168,198,255' : '255,214,170';
+    stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.pow(Math.random(), 2) * 1.4 + 0.3,
+      d: rand(0.25, 1),
+      tw: Math.random() * TAU, ts: rand(0.4, 2),
+      drift: rand(1.5, 4), c,
+      glint: Math.random() < 0.03 && Math.random() < 0.4
+    });
+  }
+}
+
+function seedDisk() {
+  const n = 240;
+  disk = [];
+  for (let i = 0; i < n; i++) {
+    disk.push({
+      a: Math.random() * TAU,
+      r: hole.rIn + Math.pow(Math.random(), 1.5) * (hole.rOut - hole.rIn),
+      sz: rand(0.6, 2.2),
+      sp: rand(0.5, 1),
+      tw: Math.random() * TAU
+    });
+  }
+}
+
+/* ---------- Disk color: hot inner → cool outer ---------- */
+function diskColor(t) {
+  let r, g, b;
+  if (t > 0.6) {
+    const k = (t - 0.6) / 0.4;
+    r = 255; g = Math.round(150 + 105 * k); b = Math.round(60 + 170 * k);
+  } else {
+    const k = t / 0.6;
+    r = Math.round(120 + 135 * k); g = Math.round(30 + 120 * k); b = Math.round(110 - 50 * k);
+  }
+  return [r, g, b];
+}
+
+/* ---------- Shooting stars ---------- */
+function spawnShooter() {
+  const dir = Math.random() < 0.5 ? 1 : -1;
+  const ang = dir > 0 ? rand(0.35, 0.7) : Math.PI - rand(0.35, 0.7);
+  const sp = rand(650, 1050);
+  shooters.push({
+    x: rand(0.1, 0.9) * W, y: rand(-40, H * 0.35),
+    vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * 0.6,
+    len: rand(120, 220), life: rand(0.6, 1.1), maxLife: 1
+  });
+  if (shooters.length > 5) shooters.shift();
+}
+
+/* ---------- Supernovae ---------- */
+const NOVA_COLORS = ['#ffffff', '#ffe9c4', '#ffc46b', '#ff8a3d', '#ff5e7e', '#b47bff'];
+function spawnNova(x, y, big = false) {
+  if (REDUCED) return;
+  const maxR = big ? Math.max(W, H) * 0.5 : rand(170, 380);
+  const debris = [];
+  const n = big ? 90 : 46;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * TAU;
+    const sp = rand(50, 300) * (big ? 1.7 : 1);
+    debris.push({
+      x, y,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      c: NOVA_COLORS[(Math.random() * NOVA_COLORS.length) | 0],
+      sz: rand(0.8, 2.6),
+      life: 1, decay: rand(0.3, 0.8),
+      tw: Math.random() * TAU
+    });
+  }
+  novas.push({ x, y, t: 0, dur: 2.6, maxR, debris, big });
+  if (novas.length > 7) novas.shift();
+}
+
+function drawNovas(dt) {
+  for (let i = novas.length - 1; i >= 0; i--) {
+    const nv = novas[i];
+    nv.t += dt;
+    if (nv.t > nv.dur) { novas.splice(i, 1); continue; }
+    const p = nv.t / nv.dur;
+    ctx.globalCompositeOperation = 'lighter';
+
+    // core flash
+    const fa = Math.pow(clamp(1 - p * 2.5, 0, 1), 1.6);
+    if (fa > 0.01) {
+      const fr = nv.maxR * easeOutCubic(clamp(p * 2.2, 0, 1));
+      const g = ctx.createRadialGradient(nv.x, nv.y, 0, nv.x, nv.y, fr);
+      g.addColorStop(0, `rgba(255,255,255,${0.9 * fa})`);
+      g.addColorStop(0.25, `rgba(255,214,160,${0.4 * fa})`);
+      g.addColorStop(0.6, `rgba(255,120,90,${0.15 * fa})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(nv.x, nv.y, fr, 0, TAU); ctx.fill();
+    }
+    // shockwave rings
+    const rings = [[0, 1], [0.15, 1.35], [0.3, 1.7]];
+    for (const [delay, scale] of rings) {
+      const q = clamp((nv.t - delay) / (nv.dur * 0.9), 0, 1);
+      if (q <= 0 || q >= 1) continue;
+      const rr = nv.maxR * scale * easeOutCubic(q);
+      ctx.strokeStyle = `rgba(255,${180 - q * 80 | 0},${200 - q * 130 | 0},${(1 - q) * 0.55})`;
+      ctx.lineWidth = 3 * (1 - q) + 0.5;
+      ctx.beginPath(); ctx.arc(nv.x, nv.y, rr, 0, TAU); ctx.stroke();
+    }
+    // debris
+    for (const d of nv.debris) {
+      d.x += d.vx * dt; d.y += d.vy * dt;
+      d.vx *= (1 - 1.5 * dt); d.vy *= (1 - 1.5 * dt);
+      d.life -= d.decay * dt; d.tw += dt * 6;
+      if (d.life <= 0) continue;
+      ctx.globalAlpha = clamp(d.life, 0, 1) * (0.6 + 0.4 * Math.sin(d.tw));
+      ctx.fillStyle = d.c;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.sz * d.life + 0.4, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // neutron-star remnant
+    if (p > 0.35) {
+      ctx.save();
+      ctx.shadowColor = '#cfe0ff'; ctx.shadowBlur = 10;
+      ctx.fillStyle = `rgba(230,240,255,${(1 - p) * 0.85})`;
+      ctx.beginPath(); ctx.arc(nv.x, nv.y, 2.2, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+/* ---------- The black hole ---------- */
+function drawHole(dt) {
+  const breath = hole.r * (1 + 0.02 * Math.sin(time * 0.8));
+  const { x: cx, y: cy } = hole;
+
+  // ambient glow
+  ctx.globalCompositeOperation = 'lighter';
+  let g = ctx.createRadialGradient(cx, cy, breath * 0.6, cx, cy, hole.rOut * 1.05);
+  g.addColorStop(0, 'rgba(255,140,60,0.20)');
+  g.addColorStop(0.35, 'rgba(255,90,40,0.10)');
+  g.addColorStop(0.7, 'rgba(124,92,255,0.07)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(cx - hole.rOut * 1.1, cy - hole.rOut * 1.1, hole.rOut * 2.2, hole.rOut * 2.2);
+
+  // lensed light bending over the top & bottom (Interstellar-style)
+  const lg = ctx.createLinearGradient(cx - hole.r * 2.3, 0, cx + hole.r * 2.3, 0);
+  lg.addColorStop(0, 'rgba(255,190,120,0.05)');
+  lg.addColorStop(0.55, 'rgba(255,232,195,0.55)');
+  lg.addColorStop(1, 'rgba(255,150,70,0.18)');
+  ctx.strokeStyle = lg; ctx.lineWidth = 2.4;
+  ctx.save();
+  ctx.shadowColor = 'rgba(255,180,90,0.8)'; ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.ellipse(cx, cy, hole.r * 2.25, hole.r * 1.12, 0, Math.PI, TAU); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx, cy, hole.r * 2.4, hole.r * 1.05, 0, 0, Math.PI); ctx.stroke();
+  ctx.restore();
+
+  // accretion disk particles — back half first
+  drawDiskHalf(false, dt, breath);
+
+  // event horizon
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.arc(cx, cy, breath, 0, TAU); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,140,60,0.18)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, breath + 1, 0, TAU); ctx.stroke();
+
+  // photon ring
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.save();
+  ctx.shadowColor = 'rgba(255,180,90,0.9)'; ctx.shadowBlur = hole.r * 0.35;
+  ctx.strokeStyle = 'rgba(255,236,210,0.9)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cx, cy, breath * 1.07, 0, TAU); ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(139,123,255,0.22)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, breath * 1.24, 0, TAU); ctx.stroke();
+
+  // front half of the disk passes in front of the horizon
+  drawDiskHalf(true, dt, breath);
+}
+
+function drawDiskHalf(front, dt, breath) {
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of disk) {
+    const isFront = Math.sin(p.a) >= 0;
+    if (isFront !== front) continue;
+
+    if (!REDUCED && dt) {
+      p.a += (520 / p.r) * p.sp * dt;          // Keplerian-ish: inner spins faster
+      p.r -= dt * hole.rIn * 0.05;              // slow accretion inward
+      if (p.r < hole.rIn * 0.99) {              // consumed → respawn at outer edge
+        p.r = hole.rOut * rand(0.86, 1);
+        p.a = Math.random() * TAU;
+      }
+      p.tw += dt * 2;
+    }
+
+    const t = 1 - (p.r - hole.rIn) / (hole.rOut - hole.rIn); // 1 hot, 0 cool
+    const dop = 1 + 0.85 * Math.max(0, Math.cos(p.a));       // doppler beaming
+    const a = clamp((0.22 + 0.78 * t) * dop * (0.65 + 0.35 * Math.sin(p.tw)), 0, 1);
+    const px = hole.x + Math.cos(p.a) * p.r;
+    const py = hole.y + Math.sin(p.a) * p.r * TILT;
+    const bx = hole.x + Math.cos(p.a - 0.06) * p.r;
+    const by = hole.y + Math.sin(p.a - 0.06) * p.r * TILT;
+    const [r, g2, b] = diskColor(t);
+    ctx.strokeStyle = `rgba(${r},${g2},${b},${a * 0.9})`;
+    ctx.lineWidth = p.sz * (0.6 + 0.8 * t);
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(px, py); ctx.stroke();
+  }
+}
+
+/* ---------- Stars ---------- */
+function drawStars(dt) {
+  ctx.globalCompositeOperation = 'source-over';
+  const ox = (mouse.px - W / 2), oy = (mouse.py - H / 2);
+  for (const s of stars) {
+    if (!REDUCED && dt) {
+      s.tw += dt * s.ts;
+      s.x += s.drift * dt * s.d;
+      if (s.x > W + 2) s.x = -2;
+    }
+    const x = s.x + ox * 0.035 * s.d;
+    const y = s.y + oy * 0.035 * s.d;
+    const a = clamp((0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.tw))) * s.d + 0.12, 0, 1);
+    if (s.glint && a > 0.75) {
+      ctx.save();
+      ctx.shadowColor = `rgba(${s.c},0.9)`; ctx.shadowBlur = 6;
+      ctx.fillStyle = `rgba(${s.c},${a})`;
+      ctx.beginPath(); ctx.arc(x, y, s.r + 0.4, 0, TAU); ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.fillStyle = `rgba(${s.c},${a})`;
+      ctx.beginPath(); ctx.arc(x, y, s.r, 0, TAU); ctx.fill();
+    }
+  }
+}
+
+function drawShooters(dt) {
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = shooters.length - 1; i >= 0; i--) {
+    const s = shooters[i];
+    if (!REDUCED && dt) { s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; }
+    if (s.life <= 0) { shooters.splice(i, 1); continue; }
+    const mag = Math.hypot(s.vx, s.vy);
+    const tx = s.x - (s.vx / mag) * s.len;
+    const ty = s.y - (s.vy / mag) * s.len;
+    const grad = ctx.createLinearGradient(s.x, s.y, tx, ty);
+    const a = clamp(s.life / s.maxLife, 0, 1);
+    grad.addColorStop(0, `rgba(255,255,255,${0.9 * a})`);
+    grad.addColorStop(0.3, `rgba(180,200,255,${0.45 * a})`);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.strokeStyle = grad; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.fillStyle = `rgba(255,255,255,${a})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 1.8, 0, TAU); ctx.fill();
+  }
+}
+
+/* ---------- Main loop ---------- */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now; time += dt;
+
+  mouse.px += (mouse.tx - mouse.px) * Math.min(1, dt * 2.5);
+  mouse.py += (mouse.ty - mouse.py) * Math.min(1, dt * 2.5);
+
+  // motion-trail clear
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = 'rgba(4,5,12,0.42)';
+  ctx.fillRect(0, 0, W, H);
+
+  drawStars(dt);
+  drawHole(dt);
+  drawShooters(dt);
+  drawNovas(dt);
+  ctx.globalCompositeOperation = 'source-over';
+
+  novaTimer -= dt;
+  if (novaTimer <= 0) {
+    spawnNova(rand(0.1, 0.9) * W, rand(0.1, 0.75) * H, Math.random() < 0.25);
+    novaTimer = rand(6, 15);
+  }
+  shooterTimer -= dt;
+  if (shooterTimer <= 0) { spawnShooter(); shooterTimer = rand(3, 8); }
+
+  requestAnimationFrame(frame);
+}
+
+function drawStatic() {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#03040a';
+  ctx.fillRect(0, 0, W, H);
+  drawStars(0);
+  drawHole(0);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/* ---------- Input ---------- */
+window.addEventListener('pointermove', e => { mouse.tx = e.clientX; mouse.ty = e.clientY; }, { passive: true });
+
+const HOLE_MSGS = {
+  3:  "🌀 Careful, traveler — that's a singularity.",
+  6:  "You are now past the event horizon. No refunds.",
+  10: "The real secret: edit the PROJECTS array in this file to add your websites. 💫"
+};
+window.addEventListener('pointerdown', e => {
+  spawnNova(e.clientX, e.clientY, false);
+  const dx = e.clientX - hole.x;
+  const dy = (e.clientY - hole.y) / TILT;
+  if (Math.hypot(dx, dy) < hole.r * 1.15) {
+    holeClicks++;
+    if (HOLE_MSGS[holeClicks]) {
+      toast(HOLE_MSGS[holeClicks]);
+      if (holeClicks === 10) spawnNova(hole.x, hole.y, true);
+    }
+  }
+});
+
+window.addEventListener('resize', resize);
+
+/* ---------- Page chrome (non-canvas) ---------- */
+// nav background on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), { passive: true });
+
+// project cards
+const grid = document.getElementById('projectGrid');
+const STATUS_CLASS = { 'ONLINE': 'ok', 'BETA': 'beta', 'COMING SOON': 'soon' };
+PROJECTS.forEach(p => {
+  const card = document.createElement('article');
+  card.className = 'card reveal';
+  card.style.setProperty('--accent', p.accent || '#8b7bff');
+  const tags = (p.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="card-icon">${p.icon || '🚀'}</span>
+      <span class="tags">${tags}</span>
+    </div>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <div class="card-foot">
+      <span class="status ${STATUS_CLASS[p.status] || 'soon'}">${p.status || 'COMING SOON'}</span>
+      <a class="visit" href="${p.url}" target="_blank" rel="noopener">Visit <span>↗</span></a>
+    </div>`;
+  card.addEventListener('click', () => {
+    if (p.url && p.url !== '#') window.open(p.url, '_blank', 'noopener');
+  });
+  grid.appendChild(card);
+});
+// "coming soon" placeholder card
+const soon = document.createElement('article');
+soon.className = 'card coming reveal';
+soon.innerHTML = `
+  <div class="card-top">
+    <span class="card-icon">🌌</span>
+    <span class="tags"><span class="tag">Reserved</span></span>
+  </div>
+  <h3>New Missions</h3>
+  <p>Future launches will appear here. Stay tuned, traveler — the fleet is expanding.</p>
+  <div class="card-foot"><span class="status soon">AWAITING LAUNCH</span><span class="pulse-dot"></span></div>`;
+grid.appendChild(soon);
+
+// socials
+const socialsEl = document.getElementById('socials');
+SOCIALS.forEach(s => {
+  const a = document.createElement('a');
+  a.className = 'social'; a.href = s.url;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = s.label + ' ↗';
+  socialsEl.appendChild(a);
+});
+
+// spotlight follows cursor on cards
+document.addEventListener('pointermove', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
+
+// reveal-on-scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// typing effect
+const typedEl = document.getElementById('typed');
+if (REDUCED) {
+  typedEl.textContent = PHRASES[0];
+} else {
+  let pi = 0, ci = 0, deleting = false;
+  (function tick() {
+    typedEl.textContent = PHRASES[pi].slice(0, ci);
+    let delay = deleting ? 30 : 60;
+    if (!deleting && ci < PHRASES[pi].length) { ci++; delay = 55 + Math.random() * 45; }
+    else if (!deleting) { deleting = true; delay = 1800; }
+    else if (ci > 0) { ci--; }
+    else { deleting = false; pi = (pi + 1) % PHRASES.length; delay = 400; }
+    setTimeout(tick, delay);
+  })();
+}
+
+/* ---------- Ignition ---------- */
+resize();
+if (!REDUCED) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
